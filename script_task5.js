@@ -37,3 +37,18 @@ input.addEventListener("keydown", function (event) {
         addTask();
     }
 });
+// Перемикач теми (збереження вибору в localStorage)
+const themeBtn = document.getElementById("theme-btn");
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+    themeBtn.textContent = isDark ? "Світла тема" : "Темна тема";
+}
+
+applyTheme(localStorage.getItem("theme") === "dark");
+
+themeBtn.addEventListener("click", function () {
+    const isDark = !document.body.classList.contains("dark");
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+});
