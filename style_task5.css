@@ -1,0 +1,131 @@
+:root {
+    --bg-color: #f4f6f8;
+    --card-color: #ffffff;
+    --text-color: #152f68;
+    --title-color: #1f4e79;
+    --btn-bg: #1f4e79;
+    --btn-text: #ffffff;
+    --border-color: #d0d7de;
+    --done-color: #8a96a3;
+    --delete-bg: #c0392b;
+    --error-color: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.page {
+    width: 100%;
+    max-width: 640px;
+    padding: 30px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+h1 {
+    margin: 0 0 20px 0;
+    font-size: 32px;
+    text-align: center;
+    color: var(--title-color);
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+}
+
+.task-input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.task-input:focus {
+    outline: 2px solid var(--title-color);
+    border-color: transparent;
+}
+
+.btn,
+.delete-btn {
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    color: var(--btn-text);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn {
+    background-color: var(--btn-bg);
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    background-color: var(--delete-bg);
+}
+
+.btn:hover,
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+/* Повідомлення про помилку введення */
+.error {
+    min-height: 24px;
+    margin: 8px 0 12px 0;
+    font-size: 14px;
+    color: var(--error-color);
+}
+
+.task-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    word-break: break-word;
+}
+
+.task-item:hover {
+    background-color: var(--bg-color);
+}
+
+/* Стиль виконаного завдання */
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--done-color);
+}
