@@ -129,3 +129,32 @@ h1 {
     text-decoration: line-through;
     color: var(--done-color);
 }
+/* Кнопка перемикання теми */
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.theme-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* Темна тема: перевизначення CSS-змінних */
+body.dark {
+    --bg-color: #12181f;
+    --card-color: #1b232c;
+    --text-color: #d6e2ee;
+    --title-color: #8ec5ff;
+    --btn-bg: #2f6fa8;
+    --btn-text: #ffffff;
+    --border-color: #33404d;
+    --done-color: #7b8794;
+    --delete-bg: #b03a2e;
+    --error-color: #ff8b7e;
+}
+
+body.dark .task-input {
+    background-color: var(--card-color);
+}
